@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Mi primer añito · Madison Garcia Gonzales</title>
-<meta name="description" content="Estás invitado al primer añito de Madison. Mira la invitación, la ubicación y confirma tu asistencia.">
+<title>Mi primer añito · María Victoria Martienez Juarez </title>
+<meta name="description" content="Estás invitado al primer añito de Maria Victoria. Mira la invitación, la ubicación y confirma tu asistencia.">
 <meta name="theme-color" content="#FFE28A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="./img/imagen_2026-12-11_220902529-Photoroom.png">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
 <audio id="musica" loop><source src="img/cancion.mp3" type="audio/mpeg"></audio>
-<div class="control-musica"><button id="botonMusica" onclick="controlarMusica()" aria-label="Música de fondo">🎵 Música</button></div>
 
 <header class="hero">
   <div class="gotas" aria-hidden="true"><svg viewBox="0 0 1200 130" preserveAspectRatio="xMidYMin slice"><defs><linearGradient id="miel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD76A"/><stop offset="1" stop-color="#F2A93B"/></linearGradient></defs><path d="M0 0H1200V30L1165,30Q1151,30 1151,44L1151,90A11 11 0 0 1 1129,90L1129,44Q1129,30 1115,30L1065,30Q1051,30 1051,44L1051,70A11 11 0 0 1 1029,70L1029,44Q1029,30 1015,30L955,30Q941,30 941,44L941,114A11 11 0 0 1 919,114L919,44Q919,30 905,30L825,30Q811,30 811,44L811,64A11 11 0 0 1 789,64L789,44Q789,30 775,30L715,30Q701,30 701,44L701,100A11 11 0 0 1 679,100L679,44Q679,30 665,30L585,30Q571,30 571,44L571,76A11 11 0 0 1 549,76L549,44Q549,30 535,30L445,30Q431,30 431,44L431,120A11 11 0 0 1 409,120L409,44Q409,30 395,30L325,30Q311,30 311,44L311,68A11 11 0 0 1 289,68L289,44Q289,30 275,30L215,30Q201,30 201,44L201,94A11 11 0 0 1 179,94L179,44Q179,30 165,30L105,30Q91,30 91,44L91,74A11 11 0 0 1 69,74L69,44Q69,30 55,30L0 30Z" fill="url(#miel)"/></svg></div>
@@ -24,7 +24,7 @@
     <p class="sobre">Una dulce invitación</p>
     <div class="flor-hero"><span class="flor" data-flor="16" aria-hidden="true"></span><img class="retrato" src="img/abejita.jpg" alt="Abejita de Madison"></div>
     <h1>Mi primer añito</h1>
-    <p class="nombre">Madison</p>
+    <p class="nombre">María Victoria</p>
     <p class="lema">Nuestra abejita cumple su primer añito y queremos celebrarlo contigo.</p>
     <div class="acciones"><a class="btn" href="#video">Ver invitación</a><a class="btn btn-sec" href="#confirmacion">Confirmar asistencia</a></div>
   </div>
@@ -33,25 +33,52 @@
 
 <main class="cuerpo">
   <section class="col-video reveal" id="video">
-    <p class="sobre">Para ti</p><h2>Tu invitación</h2>
+    <p class="sobre">Para ti</p>
+    <h2>Tu invitación</h2>
+
     <div class="marco-w">
-      <span class="flor f1" data-flor="12" aria-hidden="true"></span><span class="flor f2" data-flor="12" aria-hidden="true"></span>
-      <div class="marco"><video autoplay muted loop playsinline poster="img/poster-video.jpg"><source src="img/plantilla.mp4" type="video/mp4"></video></div>
+      <span class="flor f1" data-flor="12" aria-hidden="true"></span>
+      <span class="flor f2" data-flor="12" aria-hidden="true"></span>
+
+      <div class="marco">
+        <video
+          id="videoInvitacion"
+          autoplay
+          muted
+          playsinline
+          preload="auto"
+          poster="img/1211 (3)-Cover.jpg"
+        >
+          <source
+            src="https://res.cloudinary.com/uvdi1cbv/video/upload/v1797045304/1211_4_1.mp4"
+            type="video/mp4"
+          >
+          Tu navegador no admite videos.
+        </video>
+      </div>
+    </div>
+
+    <div id="videoFinalizado" class="video-finalizado" hidden>
+      <p>💕 ¡Espero que te haya gustado mi invitación! 💕</p>
+      <button type="button" id="repetirVideo">↻ Volver a ver</button>
     </div>
   </section>
 
   <div class="col-info">
     <section class="ubicacion tarjeta reveal" id="ubicacion">
       <img src="img/ubi.gif" class="icono-ubicacion" alt="">
-      <p class="sobre">¿Dónde será?</p><h2>Ubicación</h2>
+      <p class="sobre">¿Dónde será?</p>
+      <h2>Ubicación</h2>
       <p class="txt">Te esperamos con mucho cariño. Toca el botón para ver cómo llegar.</p>
-      <a class="btn" href="https://maps.google.com" target="_blank" rel="noopener"><img src="img/ubi2.gif" class="icono-boton" alt="">Ver ubicación de la fiesta</a>
+      <a class="btn" href="https://www.google.com/maps/place/Luxury+Eventos/@21.9928878,-99.0005047,18z/data=!4m6!3m5!1s0x85d66d96270dac1b:0xd88c48fb6b143fe3!8m2!3d21.9921846!4d-99.0002775!16s%2Fg%2F11s4wrtfwf?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">
+        <img src="img/ubi2.gif" class="icono-boton" alt="">Ver ubicación de la fiesta
+      </a>
     </section>
 
     <section class="confirmacion tarjeta reveal" id="confirmacion" style="--d:.12s">
       <p class="sobre">Tu respuesta</p>
       <h2>¿Nos acompañas?</h2>
-      <button onclick="mostrarFormulario()">Sí asistiré 💛</button>
+      <button onclick="mostrarFormulario()">Sí asistiré </button>
       <button class="btn-sec" onclick="noAsiste()">No podré asistir</button>
 
       <div id="formulario">
@@ -61,13 +88,38 @@
         <input type="number" id="personas" placeholder="¿Cuántos asistirán?" min="1" inputmode="numeric">
         <input type="hidden" id="evento" value="Cumpleaños">
         <label for="mensaje">Mensaje (opcional)</label>
-        <textarea id="mensaje" placeholder="Déjanos un mensaje 💛 (opcional)"></textarea>
+        <textarea id="mensaje" placeholder="Déjanos un mensaje (opcional)"></textarea>
         <button onclick="confirmarAsistencia()">Confirmar asistencia</button>
       </div>
       <p id="gracias"></p>
     </section>
   </div>
 </main>
+
+<script>
+  (() => {
+    const video = document.getElementById("videoInvitacion");
+    const finalizado = document.getElementById("videoFinalizado");
+    const repetir = document.getElementById("repetirVideo");
+
+    if (!video || !finalizado || !repetir) return;
+
+    video.addEventListener("ended", () => {
+      finalizado.hidden = false;
+    });
+
+    repetir.addEventListener("click", async () => {
+      finalizado.hidden = true;
+      video.currentTime = 0;
+      try {
+        await video.play();
+      } catch (error) {
+        console.error("No se pudo reproducir el video:", error);
+        finalizado.hidden = false;
+      }
+    });
+  })();
+</script>
 
 <footer class="pie"><svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q150 60 300 30T600 30T900 30T1200 30V60H0V0Z" fill="#FFF9EC"/></svg>
   <span data-abeja aria-hidden="true"></span><p>Con mucho cariño 💛</p></footer>

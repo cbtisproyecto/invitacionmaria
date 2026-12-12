@@ -53,10 +53,6 @@ function controlarMusica() {
 ========================= */
 (function () {
   const musica = document.getElementById("musica");
-  const boton = document.getElementById("botonMusica");
-  const etiqueta = () => { boton.textContent = musica.paused ? "🎵 Música" : "🎵 ⏸ Pausar"; };
-  musica.addEventListener("play", etiqueta);
-  musica.addEventListener("pause", etiqueta);
 
   document.querySelectorAll("[data-flor]").forEach((el) => {
     const n = +el.dataset.flor || 12;
