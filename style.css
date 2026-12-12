@@ -131,6 +131,12 @@ textarea{height:100px;resize:vertical}
 .fuera,.fuera *,.fuera::before,.fuera::after{animation-play-state:paused!important}
 .js .reveal.visible{will-change:auto}
 
+/* CELULAR/TABLET: el video sin inclinar ni flores moviéndose encima, para que no se pegue */
+@media(max-width:899px){
+  .marco{transform:none;will-change:auto}
+  .marco-w .flor{animation:none;will-change:auto}
+}
+
 @media(prefers-reduced-motion:reduce){
   *,::before,::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
