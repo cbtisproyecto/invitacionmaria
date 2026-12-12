@@ -14,7 +14,7 @@
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
-<audio id="musica" loop><source src="img/cancion.mp3" type="audio/mpeg"></audio>
+<audio id="musica" loop preload="none"><source src="img/cancion.mp3" type="audio/mpeg"></audio>
 
 <header class="hero">
   <div class="gotas" aria-hidden="true"><svg viewBox="0 0 1200 130" preserveAspectRatio="xMidYMin slice"><defs><linearGradient id="miel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD76A"/><stop offset="1" stop-color="#F2A93B"/></linearGradient></defs><path d="M0 0H1200V30L1165,30Q1151,30 1151,44L1151,90A11 11 0 0 1 1129,90L1129,44Q1129,30 1115,30L1065,30Q1051,30 1051,44L1051,70A11 11 0 0 1 1029,70L1029,44Q1029,30 1015,30L955,30Q941,30 941,44L941,114A11 11 0 0 1 919,114L919,44Q919,30 905,30L825,30Q811,30 811,44L811,64A11 11 0 0 1 789,64L789,44Q789,30 775,30L715,30Q701,30 701,44L701,100A11 11 0 0 1 679,100L679,44Q679,30 665,30L585,30Q571,30 571,44L571,76A11 11 0 0 1 549,76L549,44Q549,30 535,30L445,30Q431,30 431,44L431,120A11 11 0 0 1 409,120L409,44Q409,30 395,30L325,30Q311,30 311,44L311,68A11 11 0 0 1 289,68L289,44Q289,30 275,30L215,30Q201,30 201,44L201,94A11 11 0 0 1 179,94L179,44Q179,30 165,30L105,30Q91,30 91,44L91,74A11 11 0 0 1 69,74L69,44Q69,30 55,30L0 30Z" fill="url(#miel)"/></svg></div>
@@ -22,7 +22,7 @@
   <span class="vuelo v2" aria-hidden="true"><span data-abeja></span></span>
   <div class="hero-in">
     <p class="sobre">Una dulce invitación</p>
-    <div class="flor-hero"><span class="flor" data-flor="16" aria-hidden="true"></span><img class="retrato" src="img/abejita.jpg" alt="Abejita de Madison"></div>
+    <div class="flor-hero"><span class="flor" data-flor="16" aria-hidden="true"></span><img class="retrato" src="img/abejita.jpg" alt="Abejita de Madison" decoding="async"></div>
     <h1>Mi primer añito</h1>
     <p class="nombre">María Victoria</p>
     <p class="lema">Nuestra abejita cumple su primer añito y queremos celebrarlo contigo.</p>
@@ -66,12 +66,12 @@
 
   <div class="col-info">
     <section class="ubicacion tarjeta reveal" id="ubicacion">
-      <img src="img/ubi.gif" class="icono-ubicacion" alt="">
+      <img src="img/ubi.gif" class="icono-ubicacion" alt="" width="66" height="66" loading="lazy" decoding="async">
       <p class="sobre">¿Dónde será?</p>
       <h2>Ubicación</h2>
       <p class="txt">Te esperamos con mucho cariño. Toca el botón para ver cómo llegar.</p>
       <a class="btn" href="https://www.google.com/maps/place/Luxury+Eventos/@21.9928878,-99.0005047,18z/data=!4m6!3m5!1s0x85d66d96270dac1b:0xd88c48fb6b143fe3!8m2!3d21.9921846!4d-99.0002775!16s%2Fg%2F11s4wrtfwf?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">
-        <img src="img/ubi2.gif" class="icono-boton" alt="">Ver ubicación de la fiesta
+        <img src="img/ubi2.gif" class="icono-boton" alt="" width="28" height="28" loading="lazy" decoding="async">Ver ubicación de la fiesta
       </a>
     </section>
 
@@ -124,6 +124,7 @@
 <footer class="pie"><svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q150 60 300 30T600 30T900 30T1200 30V60H0V0Z" fill="#FFF9EC"/></svg>
   <span data-abeja aria-hidden="true"></span><p>Con mucho cariño 💛</p></footer>
 
+<div id="velo"></div>
 <div id="popup" class="mensaje-popup" role="dialog" aria-modal="true">
   <img src="img/abeja.gif" class="abejita-popup" alt="">
   <h3 id="popupTitulo"></h3>
@@ -133,67 +134,15 @@
 
 <script type="module">
 
-  import {
-    initializeApp
-  } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
-
-  import {
-    getFirestore,
-    collection,
-    addDoc,
-    doc,
-    getDoc,
-    updateDoc,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
-
-  import {
-    getAuth,
-    signInAnonymously
-  } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+  let initializeApp, getFirestore, collection, addDoc, doc, getDoc, updateDoc, serverTimestamp, getAuth, signInAnonymously;
 
 
-  /* =========================
-     CONFIGURACIÓN FIREBASE
-     ========================= */
-
-  const firebaseConfig = {
-
-    apiKey:
-      "AIzaSyCyCDHZU4aybUQ715wR7TUr9EZSGXI7GIU",
-
-    authDomain:
-      "invitacion-8aabc.firebaseapp.com",
-
-    projectId:
-      "invitacion-8aabc",
-
-    storageBucket:
-      "invitacion-8aabc.firebasestorage.app",
-
-    messagingSenderId:
-      "227896735643",
-
-    appId:
-      "1:227896735643:web:42eee6643da0160a1f533e",
-
-    measurementId:
-      "G-L6MNRT6PG8"
-  };
 
 
-  /* =========================
-     INICIALIZAR FIREBASE
-     ========================= */
 
-  const app =
-    initializeApp(firebaseConfig);
 
-  const db =
-    getFirestore(app);
 
-  const auth =
-    getAuth(app);
+  let db, auth;
 
 
   /* =========================
@@ -256,6 +205,11 @@
   );
 
 
+  if (localStorage.getItem(claveConfirmacion)) {
+    confirmacion.querySelectorAll(":scope > button").forEach((b) => { b.style.display = "none"; });
+    estadoConfirmacion.innerHTML = '<p class="estado-texto">💛 Verificando tu respuesta…</p>';
+  }
+
   /* =========================
      MÚSICA
      ========================= */
@@ -303,6 +257,166 @@
 
   }
 
+
+  /* =========================
+     MOSTRAR POPUP
+     ========================= */
+
+  window.mostrarPopup =
+    function (
+      titulo,
+      texto
+    ) {
+
+      const popup =
+        document.getElementById(
+          "popup"
+        );
+
+      const popupTitulo =
+        document.getElementById(
+          "popupTitulo"
+        );
+
+      const popupTexto =
+        document.getElementById(
+          "popupTexto"
+        );
+
+
+      popupTitulo.innerHTML =
+        titulo;
+
+      popupTexto.textContent =
+        texto;
+
+
+      popup.style.display =
+        "flex";
+
+      document.getElementById("velo").style.display = "block";
+
+    };
+
+
+  /* =========================
+     CERRAR POPUP
+     ========================= */
+
+  window.cerrarPopup =
+    function () {
+
+      const popup =
+        document.getElementById(
+          "popup"
+        );
+
+
+      popup.style.display =
+        "none";
+
+      document.getElementById("velo").style.display = "none";
+
+
+      /*
+        La música comienza
+        únicamente después
+        de presionar Aceptar.
+      */
+
+      if (musicaPendiente) {
+
+        iniciarMusica();
+
+      }
+
+    };
+
+
+  /* =========================
+     ADVERTENCIAS
+     ========================= */
+
+  function mostrarAdvertencia(
+    titulo,
+    texto
+  ) {
+
+    const tituloConImagen = `
+
+      <img
+        src="img/war.png"
+        class="icono-warning"
+        alt=""
+      >
+
+      ${titulo}
+
+    `;
+
+
+    mostrarPopup(
+      tituloConImagen,
+      texto
+    );
+
+  }
+
+
+
+  /* =========================
+     CONFIGURACIÓN FIREBASE
+     ========================= */
+
+  const firebaseConfig = {
+
+    apiKey:
+      "AIzaSyCyCDHZU4aybUQ715wR7TUr9EZSGXI7GIU",
+
+    authDomain:
+      "invitacion-8aabc.firebaseapp.com",
+
+    projectId:
+      "invitacion-8aabc",
+
+    storageBucket:
+      "invitacion-8aabc.firebasestorage.app",
+
+    messagingSenderId:
+      "227896735643",
+
+    appId:
+      "1:227896735643:web:42eee6643da0160a1f533e",
+
+    measurementId:
+      "G-L6MNRT6PG8"
+  };
+
+  /* =========================
+     CARGAR FIREBASE (después de pintar la página)
+     ========================= */
+
+  await new Promise((ok) => {
+    const ir = () => setTimeout(ok, 900);
+    if (document.readyState === "complete") ir();
+    else window.addEventListener("load", ir, { once: true });
+  });
+
+  try {
+    const [a, f, au] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js"),
+      import("https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js")
+    ]);
+    ({ initializeApp } = a);
+    ({ getFirestore, collection, addDoc, doc, getDoc, updateDoc, serverTimestamp } = f);
+    ({ getAuth, signInAnonymously } = au);
+    const app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+    auth = getAuth(app);
+  } catch (error) {
+    console.error("Error cargando Firebase:", error);
+  }
 
   /* =========================
      AUTENTICACIÓN
@@ -1474,105 +1588,7 @@
   }
 
 
-  /* =========================
-     MOSTRAR POPUP
-     ========================= */
 
-  window.mostrarPopup =
-    function (
-      titulo,
-      texto
-    ) {
-
-      const popup =
-        document.getElementById(
-          "popup"
-        );
-
-      const popupTitulo =
-        document.getElementById(
-          "popupTitulo"
-        );
-
-      const popupTexto =
-        document.getElementById(
-          "popupTexto"
-        );
-
-
-      popupTitulo.innerHTML =
-        titulo;
-
-      popupTexto.textContent =
-        texto;
-
-
-      popup.style.display =
-        "flex";
-
-    };
-
-
-  /* =========================
-     CERRAR POPUP
-     ========================= */
-
-  window.cerrarPopup =
-    function () {
-
-      const popup =
-        document.getElementById(
-          "popup"
-        );
-
-
-      popup.style.display =
-        "none";
-
-
-      /*
-        La música comienza
-        únicamente después
-        de presionar Aceptar.
-      */
-
-      if (musicaPendiente) {
-
-        iniciarMusica();
-
-      }
-
-    };
-
-
-  /* =========================
-     ADVERTENCIAS
-     ========================= */
-
-  function mostrarAdvertencia(
-    titulo,
-    texto
-  ) {
-
-    const tituloConImagen = `
-
-      <img
-        src="img/war.png"
-        class="icono-warning"
-        alt=""
-      >
-
-      ${titulo}
-
-    `;
-
-
-    mostrarPopup(
-      tituloConImagen,
-      texto
-    );
-
-  }
 
 
   /* =========================
